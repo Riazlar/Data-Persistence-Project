@@ -12,7 +12,8 @@ public class MainManager : MonoBehaviour
 
     public Text ScoreText;
     public GameObject GameOverText;
-    
+    public Text TopScoreText;
+        
     private bool m_Started = false;
     private int m_Points;
     
@@ -36,6 +37,8 @@ public class MainManager : MonoBehaviour
                 brick.onDestroyed.AddListener(AddPoint);
             }
         }
+
+        TopScoreText.text = $"Best Score: {DataManager.Instance.topPlayerName}: {DataManager.Instance.topScore}";
     }
 
     private void Update()
@@ -55,9 +58,20 @@ public class MainManager : MonoBehaviour
         }
         else if (m_GameOver)
         {
+            if (m_Points > DataManager.Instance.topScore)
+            {
+                TopScoreText.text = $"Best Score: {DataManager.Instance.playerName}: {m_Points}";
+                DataManager.Instance.topScore = m_Points;
+                DataManager.Instance.topPlayerName = DataManager.Instance.playerName;
+            }
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            }
+
+            else if (Input.GetKeyDown(KeyCode.Escape)) 
+            {
+                SceneManager.LoadScene(0);
             }
         }
     }
